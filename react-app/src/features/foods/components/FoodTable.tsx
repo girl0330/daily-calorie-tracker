@@ -635,6 +635,7 @@ function FoodEditRow({
           onPointerDown={event => {
             const row = event.currentTarget.closest('form');
             if (row) onGripPointerDown(event, row);
+            event.currentTarget.focus();
           }}
           onKeyDown={handleGripKeyDown}
           className="group -ml-2 inline-flex cursor-grab whitespace-nowrap max-md:hidden touch-none items-center gap-1.5 rounded-md px-2 py-1 font-bold text-(--ink) transition-colors duration-150 select-none hover:bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] focus-visible:bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] motion-reduce:transition-none"
