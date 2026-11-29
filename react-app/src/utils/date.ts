@@ -33,3 +33,11 @@ export const getWeekRange = (date: Date = new Date()) => {
 
   return { startDate: dates[0], endDate: dates[6], dates };
 };
+
+// 주소의 ?date= 값을 날짜로 바꿔요. 'YYYY-MM-DD' 모양이 아니거나 없는 날짜(예: 2월 31일)면 null이에요.
+export const parseDateParam = (value: string | null): Date | null => {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+
+  const date = parseRecordDate(value);
+  return toRecordDate(date) === value ? date : null;
+};

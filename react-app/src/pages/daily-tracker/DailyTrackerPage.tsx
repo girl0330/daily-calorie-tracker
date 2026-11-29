@@ -16,7 +16,7 @@ import { useAuthStore } from '../../store/authStore';
 import { showToast } from '../../store/toastStore';
 import type { FoodItem, MealType } from '../../types/types';
 import { calories, totalNutrients } from '../../utils/calculate';
-import { parseRecordDate, toRecordDate } from '../../utils/date';
+import { parseDateParam, toRecordDate } from '../../utils/date';
 import DailyTrackerSkeleton from './DailyTrackerSkeleton';
 
 // 방금 추가하거나 고친 줄. 줄은 반짝이고, 추가했을 때만 4칸 요약에 '+N 방금 추가'가 떠요.
@@ -34,7 +34,7 @@ export default function DailyTrackerPage() {
   const userId = useAuthStore(state => state.user?.id);
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const selectedDate = parseRecordDate(searchParams.get('date') ?? toRecordDate(new Date()));
+  const selectedDate = parseDateParam(searchParams.get('date')) ?? new Date();
   const recordDate = toRecordDate(selectedDate);
 
   const { data: allFoods = [], isLoading, isError, refetch } = useFoods(userId);

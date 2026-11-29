@@ -13,7 +13,7 @@ import WeeklyStats from '../../features/tracker/components/weekly/WeeklyStats';
 import { useWeeklyReport } from '../../features/tracker/hooks/useWeeklyReport';
 import { getWeekOfMonth, getWeeklyReport } from '../../features/tracker/utils/weeklyReport';
 import { useAuthStore } from '../../store/authStore';
-import { getWeekRange, parseRecordDate, toRecordDate } from '../../utils/date';
+import { getWeekRange, parseDateParam, parseRecordDate, toRecordDate } from '../../utils/date';
 import WeeklyReportSkeleton from './WeeklyReportSkeleton';
 
 // 주의 범위 글자. 같은 달이면 '11월 2일~8일', 달이 바뀌면 '10월 26일~11월 1일'
@@ -28,9 +28,7 @@ export default function WeeklyReportPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   // 주소의 ?date=가 올바른 날짜가 아니면 오늘이 들어 있는 주를 보여 줘요.
-  const dateParam = searchParams.get('date');
-  const parsedDate = dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? parseRecordDate(dateParam) : null;
-  const selectedWeekDate = parsedDate && toRecordDate(parsedDate) === dateParam ? parsedDate : new Date();
+  const selectedWeekDate = parseDateParam(searchParams.get('date')) ?? new Date();
 
   const today = new Date();
   const week = getWeekRange(selectedWeekDate);
