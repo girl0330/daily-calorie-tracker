@@ -11,7 +11,8 @@ type ButtonProps = ComponentProps<'button'> & {
 // outline: 테두리 버튼 / ok: 저장(초록) / danger: 삭제 확정 / brand: 추가 같은 주 버튼(브랜드 색)
 // go: 시안의 .go·.ai-go 갈색 버튼(AI 검색, 리포트 만들기, 일일 기록으로 가기). 라이트·다크 모두 같은 고정 색이에요.
 const variantClassName: Record<ButtonVariant, string> = {
-  outline: 'border-(--muted) bg-transparent font-medium text-(--ink) hover:border-(--ink-2) disabled:hover:border-(--muted)',
+  outline:
+    'border-(--muted) bg-transparent font-medium text-(--ink) hover:border-(--ink-2) disabled:hover:border-(--muted)',
   ok: 'border-(--ok) bg-(--ok) font-bold text-(--bg) hover:bg-[color-mix(in_srgb,var(--ok)_85%,var(--ink))] disabled:hover:bg-(--ok)',
   danger:
     'border-(--err) bg-(--err) font-bold text-(--bg) hover:bg-[color-mix(in_srgb,var(--err)_85%,var(--ink))] disabled:hover:bg-(--err)',

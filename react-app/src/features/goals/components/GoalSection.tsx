@@ -70,7 +70,7 @@ export default function GoalSection({ userId }: GoalSectionProps) {
 
     saveSettings(
       { isEnabled: nextEnabled, goal: savedGoal },
-      { onError: () => showToast('설정을 바꾸지 못했어요. 다시 시도해 주세요.') },
+      { onError: () => showToast('설정을 바꾸지 못했어요. 다시 시도해 주세요.') }
     );
   };
 
@@ -91,7 +91,7 @@ export default function GoalSection({ userId }: GoalSectionProps) {
         onError: () => {
           showToast('목표를 저장하지 못했어요. 다시 시도해 주세요.');
         },
-      },
+      }
     );
   };
 

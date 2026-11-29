@@ -62,7 +62,11 @@ export default function WeeklyCalorieChart({ days, goal, today, selectedDate, on
               disabled={!day.hasRecord}
               aria-pressed={isSelected}
               aria-label={`${label}, ${
-                day.hasRecord ? `${formatInteger(day.calories)}kcal${isOver ? ', 목표 넘음' : ''}` : day.date > today ? '아직 오지 않은 날' : '기록 없음'
+                day.hasRecord
+                  ? `${formatInteger(day.calories)}kcal${isOver ? ', 목표 넘음' : ''}`
+                  : day.date > today
+                    ? '아직 오지 않은 날'
+                    : '기록 없음'
               }`}
               className={`group flex cursor-pointer flex-col items-center gap-1.5 rounded-lg pb-1 transition-colors duration-150 enabled:hover:bg-(--brand-soft) disabled:cursor-default ${
                 isSelected ? 'bg-(--brand-soft)' : 'bg-transparent'

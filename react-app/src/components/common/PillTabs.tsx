@@ -65,7 +65,9 @@ export default function PillTabs<T extends string>({ tabs, value, onChange, aria
                 : 'bg-transparent text-(--ink-2) enabled:hover:text-(--ink)'
             }`}
           >
-            {tab.dotClassName && <i aria-hidden="true" className={`inline-block size-1.5 rounded-full ${tab.dotClassName}`} />}
+            {tab.dotClassName && (
+              <i aria-hidden="true" className={`inline-block size-1.5 rounded-full ${tab.dotClassName}`} />
+            )}
             {tab.label}
           </button>
         );

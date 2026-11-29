@@ -28,13 +28,20 @@ export default function MonthlyCalendar({ month, today, summaries, onSelectDate 
     >
       <div aria-hidden="true" className="grid grid-cols-7 border-b border-(--line)">
         {WEEK_LABELS.map(label => (
-          <span key={label} className="px-2.5 py-2 text-[13px] text-(--ink-2) max-md:px-1 max-md:py-1.5 max-md:text-center">
+          <span
+            key={label}
+            className="px-2.5 py-2 text-[13px] text-(--ink-2) max-md:px-1 max-md:py-1.5 max-md:text-center"
+          >
             {label}
           </span>
         ))}
       </div>
 
-      {isLoading && <p className="sr-only" role="status">기록을 불러오는 중이에요</p>}
+      {isLoading && (
+        <p className="sr-only" role="status">
+          기록을 불러오는 중이에요
+        </p>
+      )}
 
       <div className="grid min-h-0 flex-1 grid-cols-7 grid-rows-[repeat(6,minmax(0,1fr))]">
         {getMonthGridDates(month).map((date, index) => {
@@ -73,8 +80,8 @@ export default function MonthlyCalendar({ month, today, summaries, onSelectDate 
               className={[
                 // 데스크톱: 2칸 격자. 왼쪽 칸은 두 자리 숫자 폭(2ch)으로 고정해서, 같은 열의 kcal·탄단지가 모두 같은 위치에서 시작해요.
                 // 오늘 표시(동그라미)는 이 폭보다 넓지만 kcal이 다음 줄에 있어서 겹치지 않아요.
-                'group grid min-h-0 text-sm min-w-0 cursor-pointer grid-cols-[2ch_minmax(0,1fr)] content-start gap-y-1 overflow-hidden px-2.5 py-1.5 text-left transition-colors duration-150 [container-type:size]',
-                'enabled:hover:bg-(--brand-soft) focus-visible:bg-(--brand-soft) disabled:cursor-default',
+                'group [container-type:size] grid min-h-0 min-w-0 cursor-pointer grid-cols-[2ch_minmax(0,1fr)] content-start gap-y-1 overflow-hidden px-2.5 py-1.5 text-left text-sm transition-colors duration-150',
+                'focus-visible:bg-(--brand-soft) enabled:hover:bg-(--brand-soft) disabled:cursor-default',
                 'max-md:flex max-md:flex-col max-md:items-center max-md:gap-0 max-md:px-1 max-md:py-2',
                 isOut ? 'bg-(--out)' : 'bg-transparent',
                 lineClassName,
@@ -97,7 +104,9 @@ export default function MonthlyCalendar({ month, today, summaries, onSelectDate 
                   {date.getDate()}
                 </span>
 
-                {showSkeleton && <Skeleton className="col-start-2 row-start-2 h-5 w-16 max-md:mt-[3px] max-md:h-3.5 max-md:w-6.5" />}
+                {showSkeleton && (
+                  <Skeleton className="col-start-2 row-start-2 h-5 w-16 max-md:mt-[3px] max-md:h-3.5 max-md:w-6.5" />
+                )}
 
                 {day && (
                   <span
@@ -106,7 +115,9 @@ export default function MonthlyCalendar({ month, today, summaries, onSelectDate 
                     }`}
                   >
                     {formatInteger(day.kcal)}
-                    <small className={`ml-0.5 text-[11px] font-normal max-md:hidden ${isOut ? '' : 'text-(--ink-2)'}`}>kcal</small>
+                    <small className={`ml-0.5 text-[11px] font-normal max-md:hidden ${isOut ? '' : 'text-(--ink-2)'}`}>
+                      kcal
+                    </small>
                   </span>
                 )}
               </span>
@@ -127,7 +138,9 @@ export default function MonthlyCalendar({ month, today, summaries, onSelectDate 
                 >
                   {nutrients.map(({ key, short, dotClassName }) => (
                     <span key={key} className="inline-flex items-center gap-1 whitespace-nowrap">
-                      <i className={`inline-block size-[7px] shrink-0 rounded-full ${dotClassName} ${isOut ? 'opacity-50' : ''}`} />
+                      <i
+                        className={`inline-block size-[7px] shrink-0 rounded-full ${dotClassName} ${isOut ? 'opacity-50' : ''}`}
+                      />
                       {short} <b className={isOut ? '' : 'text-(--ink)'}>{formatGram(day[key])}</b>g
                     </span>
                   ))}

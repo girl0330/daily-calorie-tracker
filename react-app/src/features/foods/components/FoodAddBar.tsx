@@ -49,14 +49,7 @@ const toFoodName = ({ name, serving }: FoodCandidate) => `${name} ${serving.spli
  * 검색어를 넣고 'AI 검색'을 누르면 후보를 찾아요. 비워 두고 누르면 검색판을 열지 않고 토스트로 안내만 해요.
  * 표의 '+ 추가'는 이 검색판이 아니라 표 안에 새 줄을 열어요(FoodTable).
  */
-export default function FoodAddBar({
-  userId,
-  recordDate,
-  meal,
-  onMealChange,
-  inputRef,
-  onAdded,
-}: FoodAddBarProps) {
+export default function FoodAddBar({ userId, recordDate, meal, onMealChange, inputRef, onAdded }: FoodAddBarProps) {
   const inputId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
   const fieldRefs = useRef<Partial<Record<FoodField, HTMLInputElement | null>>>({});
@@ -290,7 +283,9 @@ export default function FoodAddBar({
         <div className="absolute inset-x-0 top-14 z-10 rounded-b-xl border border-t-0 border-(--ink) bg-(--surface) p-2 shadow-(--shadow)">
           {phase === 'loading' && (
             <div role="status" className="px-1 pb-1">
-              <p className="m-0 px-2 pt-1.5 text-[13px] font-medium text-(--ok)">‘{searchedQuery}’ 영양 정보를 찾는 중…</p>
+              <p className="m-0 px-2 pt-1.5 text-[13px] font-medium text-(--ok)">
+                ‘{searchedQuery}’ 영양 정보를 찾는 중…
+              </p>
               {/* 세 줄이 조금씩 늦게 깜빡여요(0·150·300ms). */}
               <Skeleton className="mt-1.5 h-12 rounded-lg" />
               <Skeleton className="mt-1.5 h-12 rounded-lg [animation-delay:150ms]" />
@@ -314,9 +309,7 @@ export default function FoodAddBar({
             <div className="flex flex-wrap items-center justify-between gap-4 px-3 py-5">
               <div role="status">
                 <strong>‘{searchedQuery}’에 맞는 음식을 찾지 못했어요</strong>
-                <span className="block text-[13px] break-keep text-(--ink-2)">
-                  음식 이름과 양을 확인해 주세요.
-                </span>
+                <span className="block text-[13px] break-keep text-(--ink-2)">음식 이름과 양을 확인해 주세요.</span>
               </div>
               <Button onClick={() => openManual(searchedQuery)}>직접 입력</Button>
             </div>
@@ -361,10 +354,15 @@ export default function FoodAddBar({
           )}
 
           {phase === 'error' && (
-            <div role="alert" className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-(--err-soft) px-3 py-5">
+            <div
+              role="alert"
+              className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-(--err-soft) px-3 py-5"
+            >
               <div>
                 <strong className="text-(--err)">AI 검색에 실패했어요</strong>
-                <span className="block text-[13px] break-keep text-(--ink-2)">잠시 후 다시 시도하거나 값을 직접 입력할 수 있어요.</span>
+                <span className="block text-[13px] break-keep text-(--ink-2)">
+                  잠시 후 다시 시도하거나 값을 직접 입력할 수 있어요.
+                </span>
               </div>
               <div className="flex gap-2">
                 <Button variant="brand" onClick={() => search(searchedQuery)}>

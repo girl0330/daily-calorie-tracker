@@ -54,7 +54,13 @@ function SubSection({ title, caption, action, children }: SubSectionProps) {
 }
 
 // 시안 3: '이번 주 영양소' 제목 → 밑줄 탭(일주일 / 막대에서 고른 날) → 영양소 · 칼로리 비율 · 시간대별 세 칸.
-export default function WeeklyNutritionPanel({ report, goal, selectedDay, pickedDay, onSelectDate }: WeeklyNutritionPanelProps) {
+export default function WeeklyNutritionPanel({
+  report,
+  goal,
+  selectedDay,
+  pickedDay,
+  onSelectDate,
+}: WeeklyNutritionPanelProps) {
   const [mealNutrient, setMealNutrient] = useState<NutrientKey>('carbs');
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -77,7 +83,9 @@ export default function WeeklyNutritionPanel({ report, goal, selectedDay, picked
   // 탭은 '일주일'과 날짜 두 개예요. 날짜 탭은 처음에 오늘이고, 막대를 누르면 그날로 바뀌어요.
   const periodTabs = [
     { recordDate: null, label: '일주일' },
-    ...(pickedDay ? [{ recordDate: pickedDay.recordDate, label: format(pickedDay.date, 'd일(EEEEE)', { locale: ko }) }] : []),
+    ...(pickedDay
+      ? [{ recordDate: pickedDay.recordDate, label: format(pickedDay.date, 'd일(EEEEE)', { locale: ko }) }]
+      : []),
   ];
   const selectedRecordDate = selectedDay?.recordDate ?? null;
 
@@ -95,7 +103,12 @@ export default function WeeklyNutritionPanel({ report, goal, selectedDay, picked
 
   return (
     <WeeklySection title={selectedDay ? `${dayLabel} 영양소` : '이번 주 영양소'}>
-      <div role="tablist" aria-label="보는 기간" onKeyDown={handleTabKeyDown} className="mt-1 flex gap-1 border-b border-(--line)">
+      <div
+        role="tablist"
+        aria-label="보는 기간"
+        onKeyDown={handleTabKeyDown}
+        className="mt-1 flex gap-1 border-b border-(--line)"
+      >
         {periodTabs.map((tab, index) => {
           const isSelected = tab.recordDate === selectedRecordDate;
 
@@ -111,7 +124,9 @@ export default function WeeklyNutritionPanel({ report, goal, selectedDay, picked
               tabIndex={isSelected ? 0 : -1}
               onClick={() => onSelectDate(tab.recordDate)}
               className={`-mb-px cursor-pointer border-b-2 px-3 pt-2.5 pb-2 text-sm whitespace-nowrap transition-colors duration-150 ${
-                isSelected ? 'border-(--brand) font-bold text-(--brand)' : 'border-transparent text-(--muted) hover:text-(--ink)'
+                isSelected
+                  ? 'border-(--brand) font-bold text-(--brand)'
+                  : 'border-transparent text-(--muted) hover:text-(--ink)'
               }`}
             >
               {tab.label}
@@ -143,10 +158,14 @@ export default function WeeklyNutritionPanel({ report, goal, selectedDay, picked
                 <div key={key} className={rowClassName}>
                   <span>{label}</span>
                   <span aria-hidden="true" className={trackClassName}>
-                    <i className={`block h-full rounded-full ${dotClassName}`} style={{ width: `${Math.min(100, percent)}%` }} />
+                    <i
+                      className={`block h-full rounded-full ${dotClassName}`}
+                      style={{ width: `${Math.min(100, percent)}%` }}
+                    />
                   </span>
                   <span className={valueClassName}>
-                    <b className="text-[15px] text-(--ink)">{formatInteger(value)}</b> / {formatInteger(target)}g · {percent}%
+                    <b className="text-[15px] text-(--ink)">{formatInteger(value)}</b> / {formatInteger(target)}g ·{' '}
+                    {percent}%
                   </span>
                 </div>
               );

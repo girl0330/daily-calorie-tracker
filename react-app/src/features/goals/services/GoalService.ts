@@ -62,7 +62,7 @@ export const getGoalSettingsApi = async (userId: UserId): Promise<GoalSettings> 
 // 켜기/끄기와 목표를 한 번에 저장해요. 처음이면 새로 만들고, 이미 있으면 덮어써요(upsert).
 export const saveGoalSettingsApi = async (
   userId: UserId,
-  { isEnabled, goal }: { isEnabled: boolean; goal: Goal },
+  { isEnabled, goal }: { isEnabled: boolean; goal: Goal }
 ): Promise<GoalSettings> => {
   const { data, error } = await supabase
     .from('user_goals')

@@ -13,7 +13,10 @@ export default function DailyTrackerSkeleton() {
       </span>
 
       {/* 4칸 요약 */}
-      <div aria-hidden="true" className="grid grid-cols-2 border-t border-b border-t-(--ink) border-b-(--line) md:grid-cols-4">
+      <div
+        aria-hidden="true"
+        className="grid grid-cols-2 border-t border-b border-t-(--ink) border-b-(--line) md:grid-cols-4"
+      >
         {Array.from({ length: STAT_COUNT }, (_, index) => (
           <div
             key={index}

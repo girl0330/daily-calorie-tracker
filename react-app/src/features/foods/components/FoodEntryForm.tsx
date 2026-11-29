@@ -100,7 +100,7 @@ export default function FoodEntryForm({
           options={MEAL_OPTIONS}
           value={meal}
           onChange={onMealChange}
-          className={`md:mt-px max-md:w-full max-md:*:min-w-0 max-md:*:flex-1 ${isFromSearch ? 'bg-(--line)!' : ''}`}
+          className={`max-md:w-full max-md:*:min-w-0 max-md:*:flex-1 md:mt-px ${isFromSearch ? 'bg-(--line)!' : ''}`}
         />
       </div>
 
@@ -110,7 +110,9 @@ export default function FoodEntryForm({
           kcal
         </span>
         <span className="flex h-9 items-center justify-end text-base whitespace-nowrap text-(--ink-2) max-md:h-8.5 md:min-w-28 md:text-sm">
-          <b className="mr-1 text-2xl text-(--ink) tabular-nums md:text-[17px]">{formatInteger(getPreviewKcal(form))}</b>
+          <b className="mr-1 text-2xl text-(--ink) tabular-nums md:text-[17px]">
+            {formatInteger(getPreviewKcal(form))}
+          </b>
           kcal
         </span>
       </div>
@@ -131,7 +133,9 @@ export default function FoodEntryForm({
         </div>
       </div>
 
-      {isFromSearch && <p className="m-0 basis-full text-xs text-(--ink-2)">AI 추정값이에요. 저장 전에 수정할 수 있어요.</p>}
+      {isFromSearch && (
+        <p className="m-0 basis-full text-xs text-(--ink-2)">AI 추정값이에요. 저장 전에 수정할 수 있어요.</p>
+      )}
     </form>
   );
 }

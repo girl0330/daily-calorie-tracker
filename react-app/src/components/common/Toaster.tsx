@@ -25,7 +25,7 @@ export default function Toaster() {
       {toast && (
         <p
           key={toast.id}
-          className="m-0 max-w-full animate-toast-in rounded-[10px] bg-(--ink) px-4.5 py-3 text-sm text-(--bg) motion-reduce:animate-none"
+          className="animate-toast-in m-0 max-w-full rounded-[10px] bg-(--ink) px-4.5 py-3 text-sm text-(--bg) motion-reduce:animate-none"
         >
           {toast.message}
         </p>

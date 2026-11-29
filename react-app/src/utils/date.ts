@@ -14,7 +14,6 @@ export const parseRecordDate = (recordDate: string) => {
   return new Date(year, month - 1, day);
 };
 
-
 // 선택한 날짜가 속한 주를 로컬 날짜 기준 월요일~일요일로 반환한다.
 // 원본 Date는 변경하지 않으며, DST 전환도 날짜 연산으로 처리한다.
 export const getWeekRange = (date: Date = new Date()) => {
@@ -34,4 +33,3 @@ export const getWeekRange = (date: Date = new Date()) => {
 
   return { startDate: dates[0], endDate: dates[6], dates };
 };
-

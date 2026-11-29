@@ -12,7 +12,10 @@ export default function WeeklyReportSkeleton() {
       </span>
 
       {/* 4칸 요약 */}
-      <div aria-hidden="true" className="grid grid-cols-2 border-t border-b border-t-(--ink) border-b-(--line) md:grid-cols-4">
+      <div
+        aria-hidden="true"
+        className="grid grid-cols-2 border-t border-b border-t-(--ink) border-b-(--line) md:grid-cols-4"
+      >
         {Array.from({ length: 4 }, (_, index) => (
           <div
             key={index}
@@ -28,7 +31,10 @@ export default function WeeklyReportSkeleton() {
       </div>
 
       {/* AI 카드 */}
-      <div aria-hidden="true" className="flex flex-col gap-3 rounded-[14px] bg-(--brand-soft) px-4 py-4.5 md:px-6 md:py-5.5">
+      <div
+        aria-hidden="true"
+        className="flex flex-col gap-3 rounded-[14px] bg-(--brand-soft) px-4 py-4.5 md:px-6 md:py-5.5"
+      >
         <Skeleton className="h-5 w-32 bg-(--surface)" />
         <Skeleton className="h-5.5 w-[70%] bg-(--surface)" />
         <Skeleton className="h-3.5 w-[84%] bg-(--surface)" />

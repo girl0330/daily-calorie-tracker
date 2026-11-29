@@ -10,7 +10,7 @@ export default function Skeleton({ className = '' }: SkeletonProps) {
   return (
     <span
       aria-hidden="true"
-      className={`block animate-skeleton bg-(--skel) motion-reduce:animate-none ${radiusClassName} ${className}`}
+      className={`animate-skeleton block bg-(--skel) motion-reduce:animate-none ${radiusClassName} ${className}`}
     />
   );
 }

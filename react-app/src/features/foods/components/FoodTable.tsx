@@ -56,7 +56,8 @@ type FoodTableProps = {
 const NEW_ROW_ID = -1;
 
 // 시안의 .tr: 데스크톱 7칸(시간대, 음식, 탄, 단, 지, kcal, 작업), 모바일 4칸(시간대, 음식, kcal, 작업)
-const COLUMNS = 'grid-cols-[56px_minmax(0,1fr)_56px_84px] md:grid-cols-[90px_minmax(0,1fr)_100px_100px_100px_100px_96px]';
+const COLUMNS =
+  'grid-cols-[56px_minmax(0,1fr)_56px_84px] md:grid-cols-[90px_minmax(0,1fr)_100px_100px_100px_100px_96px]';
 const ROW = `grid min-h-13 items-center border-b border-(--line-soft) *:px-2 ${COLUMNS}`;
 
 const LOCKED_TITLE = '작성 중인 기록을 저장하거나 취소한 뒤에 쓸 수 있어요';
@@ -156,7 +157,7 @@ export default function FoodTable({
           onEdited(updated);
         },
         onError: () => showToast('옮기지 못했어요. 다시 시도해 주세요.'),
-      },
+      }
     );
   };
 
@@ -210,7 +211,7 @@ export default function FoodTable({
           onEdited(updated);
         },
         onError: () => showToast('수정하지 못했어요. 다시 시도해 주세요.'),
-      },
+      }
     );
   };
 
@@ -236,7 +237,7 @@ export default function FoodTable({
           onAdded(food);
         },
         onError: () => showToast('음식을 추가하지 못했어요. 다시 시도해 주세요.'),
-      },
+      }
     );
   };
 
@@ -313,7 +314,12 @@ export default function FoodTable({
           if (mealFoods.length === 0) {
             if (newRow) return [newRow];
             return (
-              <div key={`empty-${meal}`} role="row" data-meal={meal} className={`${ROW} border-b-(--line) ${dropClassName(meal)}`}>
+              <div
+                key={`empty-${meal}`}
+                role="row"
+                data-meal={meal}
+                className={`${ROW} border-b-(--line) ${dropClassName(meal)}`}
+              >
                 <span role="cell" className="font-bold">
                   {label}
                 </span>
@@ -638,7 +644,7 @@ function FoodEditRow({
             event.currentTarget.focus();
           }}
           onKeyDown={handleGripKeyDown}
-          className="group -ml-2 inline-flex cursor-grab whitespace-nowrap max-md:hidden touch-none items-center gap-1.5 rounded-md px-2 py-1 font-bold text-(--ink) transition-colors duration-150 select-none hover:bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] focus-visible:bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] motion-reduce:transition-none"
+          className="group -ml-2 inline-flex cursor-grab touch-none items-center gap-1.5 rounded-md px-2 py-1 font-bold whitespace-nowrap text-(--ink) transition-colors duration-150 select-none hover:bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] focus-visible:bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] motion-reduce:transition-none max-md:hidden"
         >
           <svg
             width="10"

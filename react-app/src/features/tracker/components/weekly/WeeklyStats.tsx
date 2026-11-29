@@ -12,16 +12,27 @@ type WeeklyStatsProps = {
 
 const WEEKDAYS = ['월', '화', '수', '목', '금', '토', '일'];
 
-
-type Cell = { label: string; value: number; unit: string; note: string; overDays?: { weekday: string; over: number }[] };
+type Cell = {
+  label: string;
+  value: number;
+  unit: string;
+  note: string;
+  overDays?: { weekday: string; over: number }[];
+};
 
 // 시안의 주간 .stats 4칸. 모바일은 2×2로 나눠요.
 export default function WeeklyStats({ report, goal, today }: WeeklyStatsProps) {
   const weekdayOf = (day: WeekDay) => WEEKDAYS[report.days.indexOf(day)];
   const recorded = report.days.filter(day => day.hasRecord);
   const empty = report.days.filter(day => !day.hasRecord);
-  const missing = empty.filter(day => day.date <= today).map(weekdayOf).join('·');
-  const future = empty.filter(day => day.date > today).map(weekdayOf).join('·');
+  const missing = empty
+    .filter(day => day.date <= today)
+    .map(weekdayOf)
+    .join('·');
+  const future = empty
+    .filter(day => day.date > today)
+    .map(weekdayOf)
+    .join('·');
 
   const recordNote = missing
     ? `${missing} 기록이 비었어요`
@@ -88,7 +99,10 @@ export default function WeeklyStats({ report, goal, today }: WeeklyStatsProps) {
             {/* 목표 넘은 날: 오른쪽에 요일별로 얼마나 넘었는지. 4일 이상이면 많이 넘은 2일 + '외 N일' */}
             {overDays && overDays.length > 0 && (
               <dd className="col-start-2 row-span-3 row-start-1 m-0 self-start justify-self-end">
-                <ul aria-label="목표를 넘은 날" className="m-0 flex list-none flex-col items-end gap-0.5 p-0 text-xs text-(--ink-2) tabular-nums">
+                <ul
+                  aria-label="목표를 넘은 날"
+                  className="m-0 flex list-none flex-col items-end gap-0.5 p-0 text-xs text-(--ink-2) tabular-nums"
+                >
                   {(overDays.length <= 3 ? overDays : [...overDays].sort((a, b) => b.over - a.over).slice(0, 2)).map(
                     ({ weekday, over }) => (
                       <li key={weekday}>

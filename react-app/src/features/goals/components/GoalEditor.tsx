@@ -158,7 +158,13 @@ export default function GoalEditor({ goal, isSaving, onSave, onCancel }: GoalEdi
     <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
       {/* 탭과 설명을 위아래로 두어 설명이 탭 옆으로 밀리지 않게 해요. */}
       <div className="flex flex-col gap-2">
-        <SegmentedControl ariaLabel="목표 설정 방식" size="sm" options={MODE_OPTIONS} value={mode} onChange={changeMode} />
+        <SegmentedControl
+          ariaLabel="목표 설정 방식"
+          size="sm"
+          options={MODE_OPTIONS}
+          value={mode}
+          onChange={changeMode}
+        />
         <p className="m-0 text-[13px] text-(--ink-2)">
           {mode === 'kcal' ? '칼로리와 비율을 정하면 탄·단·지 g을 계산해요.' : '탄·단·지 g을 정하면 칼로리를 계산해요.'}
         </p>
@@ -291,8 +297,8 @@ export default function GoalEditor({ goal, isSaving, onSave, onCancel }: GoalEdi
               <p className="m-0 mt-1.5 border-t border-(--line) pt-1.5 text-xs text-(--ink-2)">
                 {isSavedGrams ? (
                   <>
-                    저장된 목표 칼로리는 {formatInteger(goal.kcal)}kcal인데, 위 g을 합하면{' '}
-                    {formatInteger(totalKcal!)}kcal예요.
+                    저장된 목표 칼로리는 {formatInteger(goal.kcal)}kcal인데, 위 g을 합하면 {formatInteger(totalKcal!)}
+                    kcal예요.
                     <br />
                     예전에 g을 1g 단위로 반올림하면서 생긴 {formatInteger(Math.abs(kcalGap))}kcal 차이예요. 저장하면 g
                     합계({formatInteger(totalKcal!)}kcal)로 맞춰져요.

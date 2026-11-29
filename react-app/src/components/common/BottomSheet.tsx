@@ -48,13 +48,18 @@ export default function BottomSheet({ open, title, children, onClose }: BottomSh
       aria-labelledby={titleId}
       onCancel={handleCancel}
       onClick={handleBackdropClick}
-      className="fixed inset-x-0 top-auto bottom-0 m-0 mx-auto max-h-[82dvh] w-[min(560px,100%)] max-w-none animate-sheet-up overflow-y-auto rounded-t-[18px] border-0 bg-(--surface) p-0 text-(--ink) shadow-[0_-8px_30px_rgba(0,0,0,0.18)] backdrop:bg-(--scrim) motion-reduce:animate-none"
+      className="animate-sheet-up fixed inset-x-0 top-auto bottom-0 m-0 mx-auto max-h-[82dvh] w-[min(560px,100%)] max-w-none overflow-y-auto rounded-t-[18px] border-0 bg-(--surface) p-0 text-(--ink) shadow-[0_-8px_30px_rgba(0,0,0,0.18)] backdrop:bg-(--scrim) motion-reduce:animate-none"
     >
       <div className="px-5 pt-2 pb-[calc(20px+env(safe-area-inset-bottom,0px))]">
         <div aria-hidden="true" className="mx-auto mt-1 mb-2.5 h-1 w-10 rounded-full bg-(--line)" />
 
         <div className="flex items-center justify-between gap-3">
-          <h2 ref={titleRef} id={titleId} tabIndex={-1} className="m-0 text-lg font-bold tracking-[-0.02em] focus:outline-none">
+          <h2
+            ref={titleRef}
+            id={titleId}
+            tabIndex={-1}
+            className="m-0 text-lg font-bold tracking-[-0.02em] focus:outline-none"
+          >
             {title}
           </h2>
           <button
@@ -63,7 +68,16 @@ export default function BottomSheet({ open, title, children, onClose }: BottomSh
             aria-label="닫기"
             className="-mr-2 inline-flex size-10 cursor-pointer items-center justify-center rounded-[10px] text-(--ink-2) transition-colors duration-150 hover:bg-(--skel)"
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
